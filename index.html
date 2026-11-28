@@ -95,6 +95,11 @@ const store = {
   get() { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } },
   set(v) { try { v ? localStorage.setItem(TOKEN_KEY, v) : localStorage.removeItem(TOKEN_KEY); } catch {} },
 };
+// 一次性登入連結（Founder 11/28）：網址 #t=通行證 → 存起來、從網址列拿掉。# 後面不會送到任何伺服器；通行證到期就要重新登入
+(() => {
+  const m = /^#t=(v1\.\d{10,16}\.[0-9a-f]{64})$/.exec(location.hash);
+  if (m) { store.set(m[1]); history.replaceState(null, "", location.pathname + location.search); }
+})();
 
 // 畫面編號 → 名字（PRD 長輩端畫面）
 const SCREENS = { S02: "準備中", S03: "歡迎", S04: "相框", "S04-night": "相框（晚上點亮）", "S04-options": "相框的選項", S05: "有新訊息", S06: "播放", S07: "播完", S08: "說話中", S09: "帶到了", S10: "想跟誰說話", S13: "睡覺時間到了", S14: "早安", S15: "播放訊息" };
